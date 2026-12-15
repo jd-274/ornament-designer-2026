@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>2026 Ornament Designer</title>
+  <title>Ornament Designer 2026</title>
   <style>
     body {
       text-align: center;
@@ -120,6 +120,10 @@
       font-family: monospace;
     }
 
+    .is-hidden {
+      display: none;
+    }
+
   </style>
 </head>
 <body>
@@ -149,46 +153,55 @@
           d="m 1282.7331,625.19057 -570.80304,0 285.40155,-494.32997 z"
           transform="matrix(0.60534842,0,0,0.86763441,583.43782,101.91161)" />
         <circle
+          id="ornament-tree-deco-5"
           class="ornament-tree-deco"
           cx="1141.0491"
           cy="525.67316"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-9"
           class="ornament-tree-deco"
           cx="1291.001"
           cy="611.33508"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-2"
           class="ornament-tree-deco"
           cx="1219.4364"
           cy="397.89877"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-3"
           class="ornament-tree-deco"
           cx="1153.974"
           cy="432.15067"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-4"
           class="ornament-tree-deco"
           cx="1220.9362"
           cy="482.85004"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-6"
           class="ornament-tree-deco"
           cx="1240.4099"
           cy="553.29364"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-8"
           class="ornament-tree-deco"
           cx="1175.4363"
           cy="600.5191"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-7"
           class="ornament-tree-deco"
           cx="1090.7444"
           cy="595.3537"
           r="14.605275" />
         <circle
+          id="ornament-tree-deco-1"
           class="ornament-tree-deco"
           cx="1186.1393"
           cy="328.29721"
@@ -231,88 +244,213 @@
         <select id="option-background-color" class="option-dropdown"></select>
       </div>
       <div class="option-row">
-        <label>Tree color:</label>
-        <select id="option-tree-body-color" class="option-dropdown"></select>
+        <label>Snowflake color:</label>
+        <select id="option-snowflake-color" class="option-dropdown"></select>
       </div>
       <div class="option-row">
         <label>Star color:</label>
         <select id="option-tree-star-color" class="option-dropdown"></select>
       </div>
       <div class="option-row">
-        <label>Tree ornament color:</label>
-        <select id="option-tree-deco-color" class="option-dropdown"></select>
+        <label>Tree color:</label>
+        <select id="option-tree-body-color" class="option-dropdown"></select>
       </div>
       <div class="option-row">
-        <label>Snowflake color:</label>
-        <select id="option-snowflake-color" class="option-dropdown"></select>
+        <label>Total tree ornament colors:</label>
+        <input type="range" id="option-total-tree-deco-colors" min="1" max="3" value="1" list="option-total-tree-deco-colors-values" />
+        <datalist id="option-total-tree-deco-colors-values">
+          <option value="1"></option>
+          <option value="2"></option>
+          <option value="3"></option>
+        </datalist>
+        <label id="option-total-tree-deco-colors-display">1</label>
+      </div>
+      <div class="option-row">
+        <label>Tree ornament color 1:</label>
+        <select id="option-tree-deco-color-1" class="option-dropdown"></select>
+      </div>
+      <div class="option-row">
+        <label>Tree ornament color 2:</label>
+        <select id="option-tree-deco-color-2" class="option-dropdown"></select>
+      </div>
+      <div class="option-row">
+        <label>Tree ornament color 3:</label>
+        <select id="option-tree-deco-color-3" class="option-dropdown"></select>
       </div>
       <button id="randomize-button">Randomize!</button>
     </div>
   </div>
   <script>
-    const BACKGROUND_COLORS = ['#3f51b5', 'indigo', 'lightblue'];
-    const TREE_BODY_COLORS = ['#4daf50', 'darkgoldenrod', 'lawngreen'];
-    const TREE_STAR_COLORS = ['#ffec3c', 'white', 'coral'];
-    const TREE_DECO_COLORS = ['#ff9702', 'red', 'fuchsia'];
-    const SNOWFLAKE_COLORS = ['#ffffff', 'aqua', 'springgreen'];
+    const BACKGROUND_OPTIONS = [
+      { displayValue: null, color: '#3f51b5' }, // Note: falsy displayValue defaults to i+1
+      { color: '#3f51b5' },
+      { color: 'lightblue' },
+    ];
+
+    const SNOWFLAKE_OPTIONS = [
+      { color: '#ffffff' },
+      { color: 'aqua' },
+      { color: 'springgreen' },
+    ];
+
+    const TREE_STAR_OPTIONS = [
+      { color: '#ffec3c' },
+      { color: 'white' },
+      { color: 'coral' },
+    ];
+    
+    const TREE_BODY_OPTIONS = [
+      { color: '#4daf50' },
+      { color: 'darkgoldenrod' },
+      { color: 'lawngreen' },
+    ];
+
+    const TREE_DECO_OPTIONS = [
+      { color: '#ff9702' },
+      { color: 'red' },
+      { color: 'fuchsia' },
+    ];
 
     const backgroundColorSelectElem = document.querySelector('#option-background-color');
-    const treeBodyColorSelectElem = document.querySelector('#option-tree-body-color');
-    const treeStarColorSelectElem = document.querySelector('#option-tree-star-color');
-    const treeDecoColorSelectElem = document.querySelector('#option-tree-deco-color');
     const snowflakeColorSelectElem = document.querySelector('#option-snowflake-color');
+    const treeStarColorSelectElem = document.querySelector('#option-tree-star-color');
+    const treeBodyColorSelectElem = document.querySelector('#option-tree-body-color');
+    const totalTreeDecoColorsRangeElem = document.querySelector('#option-total-tree-deco-colors');
+    const treeDecoColorSelectElem1 = document.querySelector('#option-tree-deco-color-1');
+    const treeDecoColorSelectElem2 = document.querySelector('#option-tree-deco-color-2');
+    const treeDecoColorSelectElem3 = document.querySelector('#option-tree-deco-color-3');
 
-    populateColorSelectElemOptions(backgroundColorSelectElem, BACKGROUND_COLORS);
-    populateColorSelectElemOptions(treeBodyColorSelectElem, TREE_BODY_COLORS);
-    populateColorSelectElemOptions(treeStarColorSelectElem, TREE_STAR_COLORS);
-    populateColorSelectElemOptions(treeDecoColorSelectElem, TREE_DECO_COLORS);
-    populateColorSelectElemOptions(snowflakeColorSelectElem, SNOWFLAKE_COLORS);
-
-    bindColorSelectElemChangeHandler(backgroundColorSelectElem, '#ornament-background', BACKGROUND_COLORS);
-    bindColorSelectElemChangeHandler(treeBodyColorSelectElem, '#ornament-tree-body', TREE_BODY_COLORS);
-    bindColorSelectElemChangeHandler(treeStarColorSelectElem, '#ornament-tree-star', TREE_STAR_COLORS);
-    bindColorSelectElemChangeHandler(treeDecoColorSelectElem, '.ornament-tree-deco', TREE_DECO_COLORS);
-    bindColorSelectElemChangeHandler(snowflakeColorSelectElem, '.ornament-snowflake', SNOWFLAKE_COLORS);
-
-    // set defaults
-    changeColorSelectElemValue(backgroundColorSelectElem, 0);
-    changeColorSelectElemValue(treeBodyColorSelectElem, 0);
-    changeColorSelectElemValue(treeStarColorSelectElem, 0);
-    changeColorSelectElemValue(treeDecoColorSelectElem, 0);
-    changeColorSelectElemValue(snowflakeColorSelectElem, 0);
-
+    initializeColorSelectElem(backgroundColorSelectElem, BACKGROUND_OPTIONS, '#ornament-background');
+    initializeColorSelectElem(snowflakeColorSelectElem, SNOWFLAKE_OPTIONS, '.ornament-snowflake');
+    initializeColorSelectElem(treeStarColorSelectElem, TREE_STAR_OPTIONS, '#ornament-tree-star');
+    initializeColorSelectElem(treeBodyColorSelectElem, TREE_BODY_OPTIONS, '#ornament-tree-body');
+    initializeTreeColorElems(treeDecoColorSelectElem1, treeDecoColorSelectElem2, treeDecoColorSelectElem3, TREE_DECO_OPTIONS);
+    
     const randomizeButton = document.querySelector('#randomize-button');
     randomizeButton.addEventListener('click', () => {
-      changeColorSelectElemValue(backgroundColorSelectElem, getRandomIntInclusive(0, BACKGROUND_COLORS.length - 1));
-      changeColorSelectElemValue(treeBodyColorSelectElem, getRandomIntInclusive(0, TREE_BODY_COLORS.length - 1));
-      changeColorSelectElemValue(treeStarColorSelectElem, getRandomIntInclusive(0, TREE_STAR_COLORS.length - 1));
-      changeColorSelectElemValue(treeDecoColorSelectElem, getRandomIntInclusive(0, TREE_DECO_COLORS.length - 1));
-      changeColorSelectElemValue(snowflakeColorSelectElem, getRandomIntInclusive(0, SNOWFLAKE_COLORS.length - 1));
+      triggerElementChange(backgroundColorSelectElem, getRandomIntInclusive(0, BACKGROUND_OPTIONS.length - 1));
+      triggerElementChange(snowflakeColorSelectElem, getRandomIntInclusive(0, SNOWFLAKE_OPTIONS.length - 1));
+      triggerElementChange(treeStarColorSelectElem, getRandomIntInclusive(0, TREE_STAR_OPTIONS.length - 1));
+      triggerElementChange(treeBodyColorSelectElem, getRandomIntInclusive(0, TREE_BODY_OPTIONS.length - 1));
+      triggerElementChange(treeDecoColorSelectElem1, getRandomIntInclusive(0, TREE_DECO_OPTIONS.length - 1));
+      triggerElementChange(treeDecoColorSelectElem2, getRandomIntInclusive(0, TREE_DECO_OPTIONS.length - 1));
+      triggerElementChange(treeDecoColorSelectElem3, getRandomIntInclusive(0, TREE_DECO_OPTIONS.length - 1));
     });
 
-   /**
-    * @note Assumes numerical encoding
-    */
-    function populateColorSelectElemOptions(selectElem, colors) {
-      for (let i = 0; i < colors.length; i++) {
-        const newOptionElem = new Option(`${i + 1}`, i);
-        selectElem.append(newOptionElem);
+    function initializeColorSelectElem(colorSelectElem, optionsData, targetSVGElemSelector) {
+      populateSelectElemOptions(colorSelectElem, optionsData);
+      bindColorSelectElemChangeHandler(colorSelectElem, targetSVGElemSelector, optionsData);
+      triggerElementChange(colorSelectElem, 0); // set default
+    }
+
+    function populateSelectElemOptions(selectElem, optionsData) {
+      for (let i = 0; i < optionsData.length; i++) {
+        const optionText = String(optionsData.displayValue ?? (i + 1));
+        const optionValue = i; // used to key into optionsData later
+        selectElem.append(new Option(optionText, optionValue));
       }
     }
 
-    function bindColorSelectElemChangeHandler(selectElem, targetSVGElemSelector, colors) {
+    function bindColorSelectElemChangeHandler(selectElem, targetSVGElemSelector, optionsData) {
       selectElem.addEventListener('change', (e) => {
-        const optionValue = Number(e.target.value); // value should key into colors
+        const optionValue = Number(e.target.value); // @see populateColorSelectElemOptions
+        const { color } = optionsData[optionValue];
+
         const targetSVGElems = document.querySelectorAll(targetSVGElemSelector);
         targetSVGElems.forEach((svgElem) => {
-          svgElem.style.setProperty('fill', colors[optionValue]);
+          svgElem.style.setProperty('fill', color);
         });
       });
     }
 
-    function changeColorSelectElemValue(selectElem, newValue) {
-      selectElem.value = newValue;
-      selectElem.dispatchEvent(new Event('change')); // trigger event; ensure animation occurs
+    function initializeTreeColorElems(treeDecoColorSelectElem1, treeDecoColorSelectElem2, treeDecoColorSelectElem3, treeDecoOptionsData) {
+      // Set options in each of the tree deco color select elems
+      populateSelectElemOptions(treeDecoColorSelectElem1, treeDecoOptionsData);
+      populateSelectElemOptions(treeDecoColorSelectElem2, treeDecoOptionsData);
+      populateSelectElemOptions(treeDecoColorSelectElem3, treeDecoOptionsData);
+
+      const treeDecoColorRowElem2 = treeDecoColorSelectElem2.parentNode;
+      const treeDecoColorRowElem3 = treeDecoColorSelectElem3.parentNode;
+      const totalTreeDecoColorsDisplayElem = document.querySelector('#option-total-tree-deco-colors-display');
+
+      // Bind the handler for the total deco colors range elem (which binds handlers for tree deco color select elems)
+      let treeDecoColorChangeHandler1, treeDecoColorChangeHandler2, treeDecoColorChangeHandler3;
+      totalTreeDecoColorsRangeElem.addEventListener('change', (e) => {
+        // Hide parent row elem (hiding the select + label)
+        treeDecoColorRowElem2.classList.add('is-hidden');
+        treeDecoColorRowElem3.classList.add('is-hidden');
+
+        // Remove all change handlers on deco color select elems
+        if (treeDecoColorChangeHandler1) {
+          treeDecoColorSelectElem1.removeEventListener('change', treeDecoColorChangeHandler1);
+          treeDecoColorChangeHandler1 = null;
+        }
+
+        if (treeDecoColorChangeHandler2) {
+          treeDecoColorSelectElem2.removeEventListener('change', treeDecoColorChangeHandler2);
+          treeDecoColorChangeHandler2 = null;
+        }
+
+        if (treeDecoColorChangeHandler3) {
+          treeDecoColorSelectElem3.removeEventListener('change', treeDecoColorChangeHandler3);
+          treeDecoColorChangeHandler3 = null;
+        }
+
+        // Convert value to number
+        const rangeValue = Number(e.target.value);
+
+        // Set display value
+        totalTreeDecoColorsDisplayElem.innerText = rangeValue;
+
+        // Bind new handlers depending on the range value (number of visible tree deco color select elements)
+        if (rangeValue === 1) {
+          treeDecoColorChangeHandler1 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        } else if (rangeValue === 2) {
+          treeDecoColorChangeHandler1 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [2, 3, 5, 6, 8]);
+          treeDecoColorChangeHandler2 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [1, 4, 7, 9]);
+        } else if (rangeValue === 3) {
+          treeDecoColorChangeHandler1 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [1, 5, 9]);
+          treeDecoColorChangeHandler2 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [2, 6, 7]);
+          treeDecoColorChangeHandler3 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [3, 4, 8]);
+        }
+
+        if (treeDecoColorChangeHandler1) {
+          treeDecoColorSelectElem1.addEventListener('change', treeDecoColorChangeHandler1);
+          triggerElementChange(treeDecoColorSelectElem1, 0);
+        }
+
+        if (treeDecoColorChangeHandler2) {
+          treeDecoColorSelectElem2.addEventListener('change', treeDecoColorChangeHandler2);
+          triggerElementChange(treeDecoColorSelectElem2, 0);
+          treeDecoColorRowElem2.classList.remove('is-hidden'); // show parent row elem
+        }
+
+        if (treeDecoColorChangeHandler3) {
+          treeDecoColorSelectElem3.addEventListener('change', treeDecoColorChangeHandler3);
+          triggerElementChange(treeDecoColorSelectElem3, 0);
+          treeDecoColorRowElem3.classList.remove('is-hidden'); // show parent row elem
+        }
+      });
+
+      // Set defaults
+      triggerElementChange(totalTreeDecoColorsRangeElem, 1); 
+    }
+
+    function treeDecoColorChangeHandlerFactory(optionsData, ornamentTreeDecoSVGIDs) {
+      return (e) => {
+        const optionValue = Number(e.target.value); // @see populateColorSelectElemOptions
+        const { color } = optionsData[optionValue];
+        for (let i = 0; i < ornamentTreeDecoSVGIDs.length; i++) {
+          const targetSVGID = ornamentTreeDecoSVGIDs[i];
+          const targetSVGElem = document.querySelector(`#ornament-tree-deco-${targetSVGID}`);
+          targetSVGElem.style.setProperty('fill', color);
+        }
+      };
+    }
+
+    function triggerElementChange(element, newValue) {
+      element.value = newValue;
+      element.dispatchEvent(new Event('change')); // trigger event; ensure animation occurs
     }
 
     function getRandomIntInclusive(min, max) {
