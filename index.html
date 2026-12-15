@@ -281,34 +281,63 @@
     </div>
   </div>
   <script>
+    // Note: falsy displayValues defaults to i+1
     const BACKGROUND_OPTIONS = [
-      { displayValue: null, color: '#3f51b5' }, // Note: falsy displayValue defaults to i+1
-      { color: '#3f51b5' },
-      { color: 'lightblue' },
+      { displayValue: null, color: '#B20C32' }, // red
+      { color: '#EC6430' }, // orange
+      { color: '#F8E48B' }, // yellow
+      { color: '#096A49' }, // green
+      { color: '#0E3FA5' }, // blue
+      { color: '#90AED2' }, // lightblue
+      { color: '#9A6DB0' }, // purple
     ];
 
     const SNOWFLAKE_OPTIONS = [
-      { color: '#ffffff' },
-      { color: 'aqua' },
-      { color: 'springgreen' },
+      { color: '#FAC871' }, // gold
+      { color: '#BFBFBF' }, // silver
+      { color: '#FFFFFF' }, // white
     ];
 
     const TREE_STAR_OPTIONS = [
-      { color: '#ffec3c' },
-      { color: 'white' },
-      { color: 'coral' },
+      { color: '#FFFFFF' }, // white
+      { color: '#6C0403' }, // red
+      { color: '#B36209' }, // orange
+      { color: '#C9CE4D' }, // yellow
+      { color: '#7BAC15' }, // green
+      { color: '#0B4EA7' }, // blue
+      { color: '#1496D4' }, // lightblue
+      { color: '#9164CB' }, // purple
+      { color: '#B0368D' }, // fuschia
+      { color: '#C675B8' }, // pink
     ];
     
-    const TREE_BODY_OPTIONS = [
-      { color: '#4daf50' },
-      { color: 'darkgoldenrod' },
-      { color: 'lawngreen' },
-    ];
+    const TREE_BODY_OPTIONS = BACKGROUND_OPTIONS;
 
     const TREE_DECO_OPTIONS = [
-      { color: '#ff9702' },
-      { color: 'red' },
-      { color: 'fuchsia' },
+      { color: '#ba0e13' }, // red
+      { color: '#efd61a' }, // yellow
+      { color: '#296956' }, // jade
+      { color: '#5861de' }, // blue
+      { color: '#11100e' }, // black
+      { color: '#542724' }, // brown
+      { color: '#df5919' }, // orange
+      { color: '#1d3126' }, // dark green
+      { color: '#6bb65f' }, // bright green
+      { color: '#357ddb' }, // denim blue
+      { color: '#cca1e1' }, // lavender
+      { color: '#3a3b3e' }, // charcoal
+      { color: '#e8a417' }, // gold
+      { color: '#2c4a2d' }, // forest green
+      { color: '#aec334' }, // cucumber
+      { color: '#265f6a' }, // slate
+      { color: '#d42b67' }, // hot pink
+      { color: '#d4dce6' }, // clear glass
+      { color: '#f1b067' }, // honey
+      { color: '#4d622d' }, // grass
+      { color: '#231490' }, // dark blue
+      { color: '#35a9d7' }, // hatsune miku
+      { color: '#e98da9' }, // pink
+      { color: '#ffffff' }, // clear white
     ];
 
     const backgroundColorSelectElem = document.querySelector('#option-background-color');
