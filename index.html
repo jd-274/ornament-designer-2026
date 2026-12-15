@@ -435,13 +435,8 @@
           treeDecoColorChangeHandler3 = null;
         }
 
-        // Convert value to number
-        const rangeValue = Number(e.target.value);
-
-        // Set display value
-        totalTreeDecoColorsDisplayElem.innerText = rangeValue;
-
         // Bind new handlers depending on the range value (number of visible tree deco color select elements)
+        const rangeValue = Number(e.target.value);
         if (rangeValue === 1) {
           treeDecoColorChangeHandler1 = treeDecoColorChangeHandlerFactory(treeDecoOptionsData, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
         } else if (rangeValue === 2) {
@@ -471,7 +466,13 @@
         }
       });
 
-      // Set defaults
+      // Bind the handler that dynamically changes the label to the right of the slider
+      totalTreeDecoColorsRangeElem.addEventListener('input', (e) => {
+        // Set display value
+        totalTreeDecoColorsDisplayElem.innerText = e.target.value;
+      });
+
+      // Set defaults using change event/handler
       triggerElementChange(totalTreeDecoColorsRangeElem, 1); 
     }
 
