@@ -114,6 +114,16 @@
       outline: none;
     }
 
+    #option-total-tree-deco-colors {
+      margin-left: auto;
+    }
+
+    #option-total-tree-deco-colors-display {
+      font-size: 14px;
+      margin-left: 12px;
+      margin-right: 12px;
+    }
+
     #randomize-button {
       margin-top: 20px;
       padding: 5px 10px;
@@ -349,10 +359,10 @@
     const treeDecoColorSelectElem2 = document.querySelector('#option-tree-deco-color-2');
     const treeDecoColorSelectElem3 = document.querySelector('#option-tree-deco-color-3');
 
-    initializeColorSelectElem(backgroundColorSelectElem, BACKGROUND_OPTIONS, '#ornament-background');
-    initializeColorSelectElem(snowflakeColorSelectElem, SNOWFLAKE_OPTIONS, '.ornament-snowflake');
-    initializeColorSelectElem(treeStarColorSelectElem, TREE_STAR_OPTIONS, '#ornament-tree-star');
-    initializeColorSelectElem(treeBodyColorSelectElem, TREE_BODY_OPTIONS, '#ornament-tree-body');
+    initializeColorSelectElem(backgroundColorSelectElem, BACKGROUND_OPTIONS, '#ornament-background', 4);
+    initializeColorSelectElem(snowflakeColorSelectElem, SNOWFLAKE_OPTIONS, '.ornament-snowflake', 2);
+    initializeColorSelectElem(treeStarColorSelectElem, TREE_STAR_OPTIONS, '#ornament-tree-star', 3);
+    initializeColorSelectElem(treeBodyColorSelectElem, TREE_BODY_OPTIONS, '#ornament-tree-body', 3);
     initializeTreeColorElems(treeDecoColorSelectElem1, treeDecoColorSelectElem2, treeDecoColorSelectElem3, TREE_DECO_OPTIONS);
     
     const randomizeButton = document.querySelector('#randomize-button');
@@ -366,10 +376,10 @@
       triggerElementChange(treeDecoColorSelectElem3, getRandomIntInclusive(0, TREE_DECO_OPTIONS.length - 1));
     });
 
-    function initializeColorSelectElem(colorSelectElem, optionsData, targetSVGElemSelector) {
+    function initializeColorSelectElem(colorSelectElem, optionsData, targetSVGElemSelector, defaultOption=0) {
       populateSelectElemOptions(colorSelectElem, optionsData);
       bindColorSelectElemChangeHandler(colorSelectElem, targetSVGElemSelector, optionsData);
-      triggerElementChange(colorSelectElem, 0); // set default
+      triggerElementChange(colorSelectElem, defaultOption); // set default
     }
 
     function populateSelectElemOptions(selectElem, optionsData) {
