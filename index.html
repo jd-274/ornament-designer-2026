@@ -294,62 +294,62 @@
   <script>
     // Note: falsy displayValues defaults to i+1
     const BACKGROUND_OPTIONS = [
-      { displayValue: null, color: '#B20C32' }, // red
-      { color: '#EC6430' }, // orange
-      { color: '#F8E48B' }, // yellow
-      { color: '#096A49' }, // green
-      { color: '#0E3FA5' }, // blue
-      { color: '#90AED2' }, // lightblue
-      { color: '#9A6DB0' }, // purple
-      { color: '#daa2ad' }, // pink
+      { displayValue: 'Red', color: '#B20C32' }, // red
+      { displayValue: 'Orange', color: '#EC6430' }, // orange
+      { displayValue: 'Yellow', color: '#F8E48B' }, // yellow
+      { displayValue: 'Green', color: '#096A49' }, // green
+      { displayValue: 'Blue', color: '#0E3FA5' }, // blue
+      { displayValue: 'Light Blue', color: '#90AED2' }, // lightblue
+      { displayValue: 'Purple', color: '#9A6DB0' }, // purple
+      { displayValue: 'Pink', color: '#daa2ad' }, // pink
     ];
 
     const SNOWFLAKE_OPTIONS = [
-      { color: '#FAC871' }, // gold
-      { color: '#BFBFBF' }, // silver
-      { color: '#FFFFFF' }, // white
+      { displayValue: 'Gold', color: '#FAC871' }, // gold
+      { displayValue: 'Silver', color: '#BFBFBF' }, // silver
+      { displayValue: 'White', color: '#FFFFFF' }, // white
     ];
 
     const TREE_STAR_OPTIONS = [
-      { color: '#FFFFFF' }, // white
-      { color: '#6C0403' }, // red
-      { color: '#B36209' }, // orange
-      { color: '#C9CE4D' }, // yellow
-      { color: '#7BAC15' }, // green
-      { color: '#0B4EA7' }, // blue
-      { color: '#1496D4' }, // lightblue
-      { color: '#9164CB' }, // purple
-      { color: '#B0368D' }, // fuschia
-      { color: '#C675B8' }, // pink
+      { displayValue: 'White', color: '#FFFFFF' }, // white
+      { displayValue: 'Red', color: '#6C0403' }, // red
+      { displayValue: 'Orange', color: '#B36209' }, // orange
+      { displayValue: 'Yellow', color: '#C9CE4D' }, // yellow
+      { displayValue: 'Green', color: '#7BAC15' }, // green
+      { displayValue: 'Blue', color: '#0B4EA7' }, // blue
+      { displayValue: 'Light Blue', color: '#1496D4' }, // lightblue
+      { displayValue: 'Purple', color: '#9164CB' }, // purple
+      { displayValue: 'Pink', color: '#B0368D' }, // fuschia
+      { displayValue: 'Light Pink', color: '#C675B8' }, // pink
     ];
     
     const TREE_BODY_OPTIONS = BACKGROUND_OPTIONS;
 
     const TREE_DECO_OPTIONS = [
-      { color: '#ba0e13' }, // red
+      { displayValue: '1 (red)', color: '#ba0e13' }, // red
       { color: '#efd61a' }, // yellow
       { color: '#296956' }, // jade
       { color: '#5861de' }, // blue
-      { color: '#11100e' }, // black
+      { displayValue: '5 (dark purple)', color: '#3C3247' }, // dark orple
       { color: '#542724' }, // brown
       { color: '#df5919' }, // orange
       { color: '#1d3126' }, // dark green
       { color: '#6bb65f' }, // bright green
       { color: '#357ddb' }, // denim blue
       { color: '#cca1e1' }, // lavender
-      { color: '#3a3b3e' }, // charcoal
+      { displayValue: '12 (black)', color: '#11100e' }, // black
       { color: '#e8a417' }, // gold
       { color: '#2c4a2d' }, // forest green
       { color: '#aec334' }, // cucumber
       { color: '#265f6a' }, // slate
       { color: '#d42b67' }, // hot pink
-      { color: '#d4dce6' }, // clear glass
+      { displayValue: '18 (grey)', color: '#d4dce6' }, // clear glass
       { color: '#f1b067' }, // honey
       { color: '#4d622d' }, // grass
       { color: '#231490' }, // dark blue
       { color: '#35a9d7' }, // hatsune miku
       { color: '#e98da9' }, // pink
-      { color: '#ffffff' }, // clear white
+      { displayValue: '24 (white)', color: '#ffffff' }, // clear white
     ];
 
     const backgroundColorSelectElem = document.querySelector('#option-background-color');
@@ -386,7 +386,8 @@
 
     function populateSelectElemOptions(selectElem, optionsData) {
       for (let i = 0; i < optionsData.length; i++) {
-        const optionText = String(optionsData.displayValue ?? (i + 1));
+        const option = optionsData[i];
+        const optionText = String(option.displayValue ?? (i + 1));
         const optionValue = i; // used to key into optionsData later
         selectElem.append(new Option(optionText, optionValue));
       }
