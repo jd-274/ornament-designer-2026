@@ -24,7 +24,6 @@
     }
 
     #designer {
-      box-sizing: border-box;
       margin: auto;          /* wallpaper shows around it */
       padding-top: 8px;
       max-width: 480px;
@@ -139,6 +138,19 @@
       display: none;
     }
 
+    .non-text-anchor {
+      border:none;
+      text-decoration:none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    #cpu-status {
+      width: 100px;
+    }
+
     /* Mobile: fill the whole viewport, no wallpaper visible */
     @media (max-width: 600px) {
       #designer {
@@ -149,6 +161,7 @@
 
       #designer .window {
         display: flex;
+        box-sizing: border-box;
         flex-direction: column;
         min-height: 100vh;
         min-height: 100dvh;
@@ -165,11 +178,13 @@
     <div class="window">
       <div class="title-bar">
         <div class="title-bar-text">
-          <img src="assets/santa-hat.png" alt="Santa Hat Icon" class="title-bar-icon">
+          <a href="https://jd-274.github.io/ornament-designer/" target="blank" class="non-text-anchor">
+            <img src="assets/santa-hat.png" alt="Santa Hat Icon" class="title-bar-icon">
+          </a>
           <span>Ornament Designer 2026</span>
         </div>
         <div class="title-bar-controls">
-          <button aria-label="Close"></button>
+          <button aria-label="Close" onclick="window.location.href='https://www.twitch.tv/lykaios_exe'"></button>
         </div>
       </div>
       <div class="window-body">
@@ -323,7 +338,8 @@
       </div>
       <div class="status-bar">
         <p class="status-bar-field">Press F1 for SHAW</p>
-        <p class="status-bar-field">CPU Usage: 14%</p>
+        <p class="status-bar-field"><a href="https://github.com/jd-274/ornament-designer-2026" target="blank">Credits/Source</a></p>
+        <p id="cpu-status" class="status-bar-field">CPU Usage: <span id="cpu-status-percentage">1</span>%</p>
       </div>
     </div>
   </div>
@@ -512,7 +528,35 @@
       });
 
       // Set defaults using change event/handler
-      triggerElementChange(totalTreeDecoColorsRangeElem, 1); 
+      triggerElementChange(totalTreeDecoColorsRangeElem, 1);
+
+      // Initialize F1 key behavior
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'F1' && event.repeat === false) {
+          event.preventDefault();
+          new Audio('assets/shaw.mp3').play();
+        }
+      });
+
+      // Initialize periodic CPU Usage change
+      const cpuStatusPercentageElem = document.querySelector('#cpu-status-percentage');
+      setInterval(() => {
+        const funnyNumbers = [69, 67, 420, 80085];
+        const sign = Math.random() > 0.5 ? 1 : -1;
+
+        // Select funny number
+        let finalPercent = funnyNumbers[getRandomIntInclusive(0, funnyNumbers.length - 1)];
+
+        // Multiply by power of 10, up to +/-5
+        finalPercent *= Math.pow(10, getRandomIntInclusive(0, 5) * sign);
+        const [ whole, decimal = '' ] = String(finalPercent).split('.');
+        if (decimal.length > 5) {
+          finalPercent = finalPercent.toFixed(5); // cleans floating-point imprecision on certain divisions
+        }
+
+        // Set the elem to the final percentage value
+        cpuStatusPercentageElem.textContent = finalPercent;
+      }, 10000); // every 10 seconds
     }
 
     function treeDecoColorChangeHandlerFactory(optionsData, ornamentTreeDecoSVGIDs) {
