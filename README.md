@@ -3,6 +3,7 @@ A static web app that compliments the submission form for Lykaios_EXE's 2026 Fol
 
 ## Credits
 - [Lykaios_EXE](https://www.twitch.tv/lykaios_exe) for inspiration and holding the event!
+- Snowflake SVG by [Lil Squid](https://thenounproject.com/icon/snowflake-26001/)
 - Santa Hat Clipart by [erics](https://openclipart.org/detail/20855/santa-claus-hat)
 - "Windows XP Wallpaper" (bliss) by Microsoft
 - XP.css by [botoxparty](https://github.com/botoxparty/XP.css/)
